@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galerija</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .gallery-img {
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+    .gallery-img.loaded {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+  <div class="max-w-5xl mx-auto p-6">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-4xl font-bold text-blue-600">🖼️ Galerija slik</h1>
+      <a href="app.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm">Nazaj</a>
+    </div>
+
+    <!-- Galerija slik -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+      <img data-src="icons/slika1.jpg" alt="Slika 1" class="rounded shadow gallery-img w-full h-auto" />
+      <img data-src="icons/slika3.jpg" alt="Slika 3" class="rounded shadow gallery-img w-full h-auto" />
+      <img data-src="icons/slika4.jpg" alt="Slika 4" class="rounded shadow gallery-img w-full h-auto" />
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const slike = document.querySelectorAll('img[data-src]');
+
+      const opazovalec = new IntersectionObserver((vpadi, observer) => {
+        vpadi.forEach(vpad => {
+          if (vpad.isIntersecting) {
+            const img = vpad.target;
+            img.src = img.getAttribute('data-src');
+            img.onload = () => {
+              img.classList.add('loaded');
+            };
+            observer.unobserve(img);
+          }
+        });
+      }, {
+        rootMargin: "0px 0px 50px 0px",
+        threshold: 0.01
+      });
+
+      slike.forEach(img => {
+        opazovalec.observe(img);
+      });
+    });
+  </script>
+</body>
+</html>

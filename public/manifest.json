@@ -1,0 +1,20 @@
+{
+  "name": "Log2Fly",
+  "short_name": "LetalskaApp",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#a8ede7",
+  "theme_color": "#318f87",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

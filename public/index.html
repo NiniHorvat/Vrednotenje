@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prijava</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-image: url('icons/slika3.jpg'); 
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh; 
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+  <div class="max-w-sm mx-auto p-6">
+    <h1 class="text-3xl font-bold text-center text-blue-600 mb-8">Prijava</h1>
+
+    <div class="bg-white rounded-xl shadow-lg p-6">
+      <form onsubmit="login(event)" class="space-y-4">
+        <input type="text" id="username" placeholder="Uporabniško ime" required class="w-full border px-3 py-2 rounded-md">
+        <input type="password" id="password" placeholder="Geslo" required class="w-full border px-3 py-2 rounded-md">
+        <button type="submit" class="bg-blue-600 text-white w-full py-2 rounded-md hover:bg-blue-700">Prijava</button>
+      </form>
+
+      <p class="mt-4 text-center">Še nimaš računa? <a href="register.html" class="text-blue-600 hover:underline">Registriraj se</a></p>
+    </div>
+  </div>
+
+  <script>
+    function login(e) {
+      e.preventDefault();
+      const u = document.getElementById('username').value;
+      const p = document.getElementById('password').value;
+      const user = JSON.parse(localStorage.getItem(u));
+      if (user && user.password === p) {
+        localStorage.setItem('loggedUser', u);
+        window.location.href = 'app.html';
+      } else {
+        alert('Napačni podatki.');
+      }
+    }
+  </script>
+</body>
+</html>
